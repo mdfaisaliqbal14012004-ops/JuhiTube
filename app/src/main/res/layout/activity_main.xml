@@ -1,0 +1,452 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="?attr/downkitScreenBg">
+
+    <!-- Fixed White Top Header Bar -->
+    <LinearLayout android:id="@+id/topHeaderBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="58dp" android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="18dp" android:paddingEnd="16dp" android:paddingTop="8dp" android:paddingBottom="8dp"
+        android:background="@drawable/bg_top_header">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="76dp" android:layout_height="52dp"
+                android:src="@drawable/juhi_tube_logo" android:scaleType="fitCenter"
+                android:contentDescription="JuhiTube logo" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="2dp" android:text="JuhiTube"
+                android:textColor="?attr/downkitTextPrimary" android:textSize="21sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-black" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+
+            <TextView android:id="@+id/headerFaq" android:layout_width="wrap_content" android:layout_height="36dp"
+                android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:text="FAQ" android:textColor="?attr/downkitTextPrimary" android:textSize="13sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:background="@drawable/bg_secondary_button"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground" />
+
+            <ImageView android:id="@+id/themeToggle" android:layout_width="36dp" android:layout_height="36dp"
+                android:layout_marginStart="6dp" android:padding="8dp"
+                android:src="@drawable/ic_sun" android:tint="?attr/downkitTextPrimary"
+                android:background="@drawable/bg_secondary_button" android:contentDescription="Toggle theme"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground" />
+
+            <TextView android:id="@+id/headerLang" android:layout_width="wrap_content" android:layout_height="36dp"
+                android:layout_marginStart="6dp" android:gravity="center"
+                android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:text="EN ▾" android:textColor="?attr/downkitTextPrimary"
+                android:textSize="13sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:background="@drawable/bg_secondary_button"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+        <LinearLayout android:id="@+id/scrollContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+        <LinearLayout android:id="@+id/homeContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp"
+            android:paddingTop="16dp" android:paddingBottom="24dp">
+
+            <!-- FastDL Style Media Types Icon Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="46dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:background="@drawable/bg_media_icon_bar" android:padding="2dp">
+
+                <ImageView android:id="@+id/tabIconReels" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:padding="12dp" android:src="@drawable/ic_play" android:tint="?attr/downkitTextPrimary"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:contentDescription="Reels" />
+
+                <View android:layout_width="1dp" android:layout_height="22dp" android:background="?attr/downkitStroke" />
+
+                <ImageView android:id="@+id/tabIconPhotos" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:padding="12dp" android:src="@drawable/ic_image" android:tint="?attr/downkitTextPrimary"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:contentDescription="Photos" />
+
+                <View android:layout_width="1dp" android:layout_height="22dp" android:background="?attr/downkitStroke" />
+
+                <ImageView android:id="@+id/tabIconCarousel" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:padding="12dp" android:src="@drawable/ic_grid" android:tint="?attr/downkitTextPrimary"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:contentDescription="Carousel" />
+
+                <View android:layout_width="1dp" android:layout_height="22dp" android:background="?attr/downkitStroke" />
+
+                <ImageView android:id="@+id/tabIconVideos" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:padding="12dp" android:src="@drawable/ic_download" android:tint="?attr/downkitTextPrimary"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:contentDescription="Videos" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/mainTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:gravity="center"
+                android:text="Social Media Downloader"
+                android:fontFamily="sans-serif-black"
+                android:textColor="?attr/downkitTextPrimary" android:textSize="22sp" android:textStyle="bold" />
+
+            <TextView android:id="@+id/mainSubTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:gravity="center"
+                android:text="Download Videos, Photos, Reels, Shorts &amp; Carousel"
+                android:fontFamily="sans-serif"
+                android:textColor="?attr/downkitTextSecondary" android:textSize="13sp" />
+
+            <TextView android:id="@+id/mainBadge" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:layout_marginTop="10dp"
+                android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+                android:text="📰 Public media content saver" android:textColor="#FFFFFF"
+                android:textSize="12sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:background="@drawable/bg_primary_button" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:padding="20dp" android:orientation="vertical"
+                android:background="@drawable/bg_surface_card">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView android:id="@+id/pasteTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Paste media link" android:textColor="?attr/downkitTextPrimary"
+                            android:textSize="16sp" android:textStyle="bold"
+                            android:fontFamily="sans-serif-black" />
+                        <TextView android:id="@+id/pasteSubTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp" android:text="Instagram, YouTube, Snapchat, Pinterest, Facebook &amp; more"
+                            android:textColor="?attr/downkitTextSecondary" android:textSize="11sp"
+                            android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+                        android:text="PUBLIC MEDIA" android:textColor="?attr/downkitAccent"
+                        android:textSize="10sp" android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
+                        android:background="@drawable/bg_nav_selected" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:layout_marginTop="16dp" android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingStart="14dp" android:paddingEnd="6dp" android:background="@drawable/bg_input">
+
+                    <EditText android:id="@+id/urlInput" android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:layout_marginEnd="6dp"
+                        android:hint="Paste link here..."
+                        android:singleLine="true" android:inputType="textUri" android:imeOptions="actionDone"
+                        android:textSize="16sp" android:background="@android:color/transparent"
+                        android:fontFamily="sans-serif"
+                        android:textColor="?attr/downkitTextPrimary" android:textColorHint="?attr/downkitTextSecondary" />
+
+                    <TextView android:id="@+id/clearButton" android:layout_width="wrap_content" android:layout_height="44dp"
+                        android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:text="✕  Clear" android:textAllCaps="false" android:textSize="13sp" android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="?attr/downkitTextPrimary" android:background="@drawable/bg_input_action"
+                        android:visibility="gone" android:clickable="true" android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground" />
+
+                    <TextView android:id="@+id/pasteButton" android:layout_width="wrap_content" android:layout_height="44dp"
+                        android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:text="Paste" android:textAllCaps="false" android:textSize="13sp" android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="?attr/downkitTextPrimary" android:background="@drawable/bg_input_action"
+                        android:clickable="true" android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/downloadButton" android:layout_width="match_parent" android:layout_height="52dp"
+                    android:layout_marginTop="12dp" android:gravity="center" android:orientation="horizontal"
+                    android:paddingStart="16dp" android:paddingEnd="16dp" android:background="@drawable/bg_primary_button"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
+                    <TextView android:id="@+id/downloadBtnText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Download"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <ProgressBar android:id="@+id/progress" android:layout_width="36dp" android:layout_height="36dp"
+                    android:layout_gravity="center" android:layout_marginTop="14dp" android:visibility="gone" />
+
+                <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:padding="10dp"
+                    android:text="Ready. Share a post from Instagram or paste its link here."
+                    android:fontFamily="sans-serif"
+                    android:textColor="?attr/downkitTextSecondary" android:textSize="12sp"
+                    android:lineSpacingExtra="2dp" />
+
+                <LinearLayout android:id="@+id/previewPanel" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:padding="16dp" android:orientation="vertical"
+                    android:background="@drawable/bg_preview_card" android:visibility="gone">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="MEDIA PREVIEW" android:textColor="?attr/downkitAccent"
+                            android:fontFamily="sans-serif-black"
+                            android:textStyle="bold" android:textSize="10sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="● Ready" android:textColor="#10B981"
+                            android:fontFamily="sans-serif-medium"
+                            android:textSize="10sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ImageView android:id="@+id/previewImage" android:layout_width="match_parent" android:layout_height="180dp"
+                        android:layout_marginTop="10dp" android:scaleType="centerCrop" android:contentDescription="Public media thumbnail"
+                        android:background="@drawable/bg_input" android:visibility="gone" />
+
+                    <TextView android:id="@+id/previewTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:textColor="?attr/downkitTextPrimary"
+                        android:fontFamily="sans-serif-black"
+                        android:textStyle="bold" android:textSize="14sp" />
+
+                    <TextView android:id="@+id/previewDetails" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:textColor="?attr/downkitTextSecondary"
+                        android:fontFamily="sans-serif"
+                        android:textSize="12sp" />
+
+                    <LinearLayout android:id="@+id/downloadPrimaryButton" android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginTop="12dp" android:gravity="center" android:orientation="horizontal"
+                        android:paddingStart="16dp" android:paddingEnd="16dp" android:background="@drawable/bg_primary_button"
+                        android:clickable="true" android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/ic_download" android:tint="?attr/downkitAccentText"
+                            android:contentDescription="Download icon" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp" android:text="Download media"
+                            android:fontFamily="sans-serif-medium"
+                            android:textColor="?attr/downkitAccentText" android:textSize="14sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <Button android:id="@+id/downloadAllButton" android:layout_width="match_parent" android:layout_height="44dp"
+                        android:layout_marginTop="8dp" android:text="Download all available items" android:textAllCaps="false"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="?attr/downkitTextPrimary" android:background="@drawable/bg_secondary_button" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="Supported media" android:textColor="?attr/downkitTextPrimary" android:textSize="17sp" android:textStyle="bold"
+                    android:fontFamily="sans-serif-black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="QUICK ACCESS" android:textColor="?attr/downkitAccent" android:textSize="10sp" android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="horizontal">
+                <LinearLayout android:id="@+id/cardReels" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1"
+                    android:layout_marginEnd="4dp" android:gravity="center" android:orientation="vertical" android:padding="10dp"
+                    android:background="@drawable/bg_surface_card" android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:padding="7dp"
+                        android:src="@drawable/ic_play" android:tint="?attr/downkitAccent"
+                        android:background="@drawable/bg_nav_selected" android:contentDescription="Reels" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                        android:text="Reels" android:textColor="?attr/downkitTextPrimary" android:textStyle="bold" android:textSize="12sp"
+                        android:fontFamily="sans-serif-black" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                        android:text="Short videos" android:textColor="?attr/downkitTextSecondary" android:textSize="10sp"
+                        android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/cardPhotos" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1"
+                    android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:gravity="center" android:orientation="vertical" android:padding="10dp"
+                    android:background="@drawable/bg_surface_card" android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:padding="7dp"
+                        android:src="@drawable/ic_image" android:tint="?attr/downkitAccent"
+                        android:background="@drawable/bg_nav_selected" android:contentDescription="Photos" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                        android:text="Photos" android:textColor="?attr/downkitTextPrimary" android:textStyle="bold" android:textSize="12sp"
+                        android:fontFamily="sans-serif-black" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                        android:text="Single posts" android:textColor="?attr/downkitTextSecondary" android:textSize="10sp"
+                        android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/cardCarousel" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1"
+                    android:layout_marginStart="4dp" android:gravity="center" android:orientation="vertical" android:padding="10dp"
+                    android:background="@drawable/bg_surface_card" android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:padding="7dp"
+                        android:src="@drawable/ic_grid" android:tint="?attr/downkitAccent"
+                        android:background="@drawable/bg_nav_selected" android:contentDescription="Carousel" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                        android:text="Carousel" android:textColor="?attr/downkitTextPrimary" android:textStyle="bold" android:textSize="12sp"
+                        android:fontFamily="sans-serif-black" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                        android:text="Multi-slide" android:textColor="?attr/downkitTextSecondary" android:textSize="10sp"
+                        android:fontFamily="sans-serif" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:orientation="vertical" android:padding="16dp"
+                android:background="@drawable/bg_surface_card">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Your downloads" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                    android:fontFamily="sans-serif-black" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Your saved files will appear in the Downloads folder."
+                    android:textColor="?attr/downkitTextSecondary" android:textSize="12sp"
+                    android:fontFamily="sans-serif" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:text="Note: Instagram may restrict access to media. Downkit does not bypass private accounts or access controls."
+                android:textColor="?attr/downkitTextSecondary" android:textSize="11sp"
+                android:fontFamily="sans-serif" />
+        </LinearLayout>
+            <LinearLayout android:id="@+id/historyContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp"
+                android:paddingTop="24dp" android:paddingBottom="24dp" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Download history" android:textSize="25sp" android:textStyle="bold"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="?attr/downkitTextPrimary" />
+                <TextView android:id="@+id/historySummary" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Your saved media, all in one place."
+                    android:fontFamily="sans-serif"
+                    android:textColor="?attr/downkitTextSecondary" android:textSize="13sp" />
+                <LinearLayout android:id="@+id/historyStats" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:orientation="horizontal" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp" android:text="RECENT ACTIVITY" android:textColor="?attr/downkitTextSecondary"
+                    android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.08"
+                    android:fontFamily="sans-serif-medium" />
+                <LinearLayout android:id="@+id/historyList" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:layout_marginTop="12dp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/settingsContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp"
+                android:paddingTop="24dp" android:paddingBottom="24dp" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Settings" android:textSize="25sp" android:textStyle="bold"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="?attr/downkitTextPrimary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Customize your Downkit experience."
+                    android:fontFamily="sans-serif"
+                    android:textColor="?attr/downkitTextSecondary" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp" android:padding="16dp" android:orientation="vertical"
+                    android:background="@drawable/bg_surface_card">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Appearance" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                        android:fontFamily="sans-serif-black" />
+                    <TextView android:id="@+id/themeModeDescription" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="Current appearance: Light mode"
+                        android:fontFamily="sans-serif"
+                        android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" />
+                    <Button android:id="@+id/settingsThemeButton" android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginTop="10dp" android:text="Switch to dark mode" android:textAllCaps="false"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="?attr/downkitTextPrimary" android:background="@drawable/bg_secondary_button" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:padding="16dp" android:orientation="vertical"
+                    android:background="@drawable/bg_surface_card">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Download history" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                        android:fontFamily="sans-serif-black" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="Remove saved records from this app. Downloaded files remain in your Downloads folder."
+                        android:fontFamily="sans-serif"
+                        android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" />
+                    <Button android:id="@+id/clearHistoryButton" android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginTop="10dp" android:text="Clear download history" android:textAllCaps="false"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="#FFFFFF" android:background="@drawable/bg_primary_button" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/cardAboutDev" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:padding="16dp" android:orientation="horizontal" android:gravity="center_vertical"
+                    android:background="@drawable/bg_surface_card" android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="About Developer" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                            android:fontFamily="sans-serif-black" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:text="Mohammad Faisal Iqbal • AI &amp; ML Engineer"
+                            android:fontFamily="sans-serif" android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_chevron_right" android:tint="?attr/downkitAccent" android:contentDescription="About developer" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/cardFaqMain" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:padding="16dp" android:orientation="horizontal" android:gravity="center_vertical"
+                    android:background="@drawable/bg_surface_card" android:clickable="true" android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Frequently Asked Questions (FAQ)" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                            android:fontFamily="sans-serif-black" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:text="Find answers to common questions about JuhiTube"
+                            android:fontFamily="sans-serif" android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_chevron_right" android:tint="?attr/downkitAccent" android:contentDescription="Open FAQ" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:padding="16dp" android:orientation="vertical"
+                    android:background="@drawable/bg_surface_card">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="About JuhiTube" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                        android:fontFamily="sans-serif-black" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="JuhiTube • Version 1.0\nAll-in-one social media downloader. No login or API key required. Only publicly accessible media that you are authorized to save is supported."
+                        android:fontFamily="sans-serif"
+                        android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <LinearLayout android:id="@+id/bottomNavigation" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="58dp" android:orientation="horizontal" android:gravity="center"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+        android:background="@drawable/bg_bottom_navigation">
+        <TextView android:id="@+id/homeNav" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+            android:gravity="center" android:drawablePadding="2dp" android:drawableTop="@drawable/ic_home"
+            android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Home" android:textColor="?attr/downkitAccent" android:textStyle="bold" android:textSize="11sp" android:background="@drawable/bg_nav_selected" />
+        <TextView android:id="@+id/downloadsNav" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+            android:gravity="center" android:drawablePadding="2dp" android:drawableTop="@drawable/ic_history"
+            android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Downloads" android:textColor="?attr/downkitTextSecondary" android:textSize="11sp" android:background="@android:color/transparent" />
+        <TextView android:id="@+id/settingsNav" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+            android:gravity="center" android:drawablePadding="2dp" android:drawableTop="@drawable/ic_settings"
+            android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Settings" android:textColor="?attr/downkitTextSecondary" android:textSize="11sp" android:background="@android:color/transparent" />
+    </LinearLayout>
+</LinearLayout>

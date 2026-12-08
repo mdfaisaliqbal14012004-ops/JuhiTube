@@ -1,0 +1,28 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="?attr/downkitScreenBg">
+    <LinearLayout android:id="@+id/downloadsHeaderContainer" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Your downloads" android:textColor="?attr/downkitTextPrimary" android:textSize="27sp" android:textStyle="bold"
+            android:fontFamily="sans-serif-black" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+            android:text="Track files saved by Downkit on this device." android:textColor="?attr/downkitTextSecondary" android:textSize="13sp"
+            android:fontFamily="sans-serif" />
+        <Button android:id="@+id/refreshDownloads" android:layout_width="match_parent" android:layout_height="48dp"
+            android:layout_marginTop="16dp" android:text="Refresh downloads" android:textAllCaps="false"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="?attr/downkitAccentText" android:background="@drawable/bg_primary_button" />
+    </LinearLayout>
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:id="@+id/downloadList" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingBottom="20dp" />
+        </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <include layout="@layout/bottom_navigation" />
+</LinearLayout>

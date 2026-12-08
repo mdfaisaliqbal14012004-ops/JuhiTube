@@ -1,0 +1,60 @@
+<resources>
+    <!-- Typography Styles according to Spec -->
+    <!-- Headings: Instagram Sans Headline style -->
+    <style name="AppHeading">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Body text: Roboto Regular -->
+    <style name="AppBody">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Buttons: Roboto Medium -->
+    <style name="AppButton">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Navigation: Roboto Medium -->
+    <style name="AppNavigation">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="BaseDownkitTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#2878F0</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="AppTheme" parent="BaseDownkitTheme">
+        <item name="downkitScreenBg">#F4F7FC</item>
+        <item name="downkitSurface">#FFFFFF</item>
+        <item name="downkitSurfaceSoft">#EAF1FC</item>
+        <item name="downkitTextPrimary">#101828</item>
+        <item name="downkitTextSecondary">#667085</item>
+        <item name="downkitAccent">#2878F0</item>
+        <item name="downkitAccentText">#FFFFFF</item>
+        <item name="downkitStroke">#DCE5F2</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F4F7FC</item>
+    </style>
+    <style name="AppTheme.Dark" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#4B91FF</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="downkitScreenBg">#0B1220</item>
+        <item name="downkitSurface">#151F31</item>
+        <item name="downkitSurfaceSoft">#1D2B42</item>
+        <item name="downkitTextPrimary">#F4F7FC</item>
+        <item name="downkitTextSecondary">#A7B4C8</item>
+        <item name="downkitAccent">#4B91FF</item>
+        <item name="downkitAccentText">#FFFFFF</item>
+        <item name="downkitStroke">#2A3A53</item>
+        <item name="android:statusBarColor">#151F31</item>
+        <item name="android:navigationBarColor">#151F31</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#0B1220</item>
+    </style>
+</resources>

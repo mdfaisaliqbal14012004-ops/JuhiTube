@@ -1,0 +1,10 @@
+<resources>
+    <attr name="downkitScreenBg" format="color" />
+    <attr name="downkitSurface" format="color" />
+    <attr name="downkitSurfaceSoft" format="color" />
+    <attr name="downkitTextPrimary" format="color" />
+    <attr name="downkitTextSecondary" format="color" />
+    <attr name="downkitAccent" format="color" />
+    <attr name="downkitAccentText" format="color" />
+    <attr name="downkitStroke" format="color" />
+</resources>

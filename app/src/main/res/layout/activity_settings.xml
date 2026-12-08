@@ -1,0 +1,67 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="?attr/downkitScreenBg">
+    <LinearLayout android:id="@+id/settingsContentContainer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="vertical" android:padding="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Settings" android:textColor="?attr/downkitTextPrimary" android:textSize="27sp" android:textStyle="bold"
+            android:fontFamily="sans-serif-black" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+            android:text="Make Downkit work the way you prefer." android:textColor="?attr/downkitTextSecondary" android:textSize="13sp"
+            android:fontFamily="sans-serif" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:padding="16dp" android:orientation="vertical" android:background="@drawable/bg_surface_card">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Appearance"
+                android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-black" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:text="Choose light or dark mode. Your choice is saved on this device." android:textColor="?attr/downkitTextSecondary" android:textSize="12sp"
+                android:fontFamily="sans-serif" />
+            <Button android:id="@+id/settingsThemeToggle" android:layout_width="match_parent" android:layout_height="50dp"
+                android:layout_marginTop="12dp" android:text="Switch theme" android:textAllCaps="false"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="?attr/downkitTextPrimary" android:background="@drawable/bg_secondary_button" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/settingsCardAboutDev" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:padding="16dp" android:orientation="horizontal" android:gravity="center_vertical"
+            android:background="@drawable/bg_surface_card" android:clickable="true" android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="About Developer" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                    android:fontFamily="sans-serif-black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:text="Mohammad Faisal Iqbal • AI &amp; ML Engineer"
+                    android:fontFamily="sans-serif" android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" />
+            </LinearLayout>
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_chevron_right" android:tint="?attr/downkitAccent" android:contentDescription="About developer" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/settingsCardFaq" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:padding="16dp" android:orientation="horizontal" android:gravity="center_vertical"
+            android:background="@drawable/bg_surface_card" android:clickable="true" android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Frequently Asked Questions (FAQ)" android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                    android:fontFamily="sans-serif-black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:text="Find answers to common questions about JuhiTube"
+                    android:fontFamily="sans-serif" android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" />
+            </LinearLayout>
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_chevron_right" android:tint="?attr/downkitAccent" android:contentDescription="Open FAQ" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:padding="16dp" android:orientation="vertical" android:background="@drawable/bg_surface_card">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="About JuhiTube"
+                android:textColor="?attr/downkitTextPrimary" android:textSize="16sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-black" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
+                android:text="JuhiTube · Version 1.0\nAll-in-one social media downloader.\nOnly save content you own or are authorized to download."
+                android:textColor="?attr/downkitTextSecondary" android:textSize="12sp" android:lineSpacingExtra="3dp"
+                android:fontFamily="sans-serif" />
+        </LinearLayout>
+    </LinearLayout>
+    <include layout="@layout/bottom_navigation" />
+</LinearLayout>
