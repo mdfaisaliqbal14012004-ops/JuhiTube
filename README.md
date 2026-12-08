@@ -1,6 +1,6 @@
 # JuhiTube
 
-[![Build APK](../../actions/workflows/build-apk.yml/badge.svg)](../../actions/workflows/build-apk.yml)
+[![Build APK](https://github.com/mdfaisaliqbal14012004-ops/JuhiTube/actions/workflows/build-apk.yml/badge.svg)](https://github.com/mdfaisaliqbal14012004-ops/JuhiTube/actions/workflows/build-apk.yml)
 
 JuhiTube is a small Android app I made to save reels, videos and photos from
 Instagram, Facebook, Snapchat, ShareChat and Moj. You can paste a link or share
@@ -26,7 +26,7 @@ Only works with public posts. Private accounts and login-only content aren't sup
 
 ## Getting the APK
 
-Go to the [Actions](../../actions) tab, open the latest "Build APK" run and download
+Go to the [Actions](https://github.com/mdfaisaliqbal14012004-ops/JuhiTube/actions) tab, open the latest "Build APK" run and download
 **JuhiTube-debug-apk** from Artifacts.
 
 ## Building it yourself
